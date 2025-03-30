@@ -1,1 +1,16 @@
-Welcome to the bachelor wiki!
+# Test environment
+
+## Prerequisites
+The environment uses three identical machines running Debian 12.
+In my tests, I used virtual machines with the KVM hypervisor, running on Arch Linux.
+The host system consists of an AMD Ryzen 9 7950X, 2x32GB of DDR-6000 memory and a 4TB Samsung 990 PRO drive.
+Each virtual machine was allocated with 4 CPU cores (8 threads), 16GB of memory and 128GB of disk space.
+
+The machines need an internet connection for the installation procedure, the network needs to be shared between the machines so they can communicate with each other.
+The guide assumes the following hostnames and IP addresses:
+- bt0: 10.0.0.10
+- bt1: 10.0.0.11
+- bt2: 10.0.0.12
+
+## Databases
+[PostgreSQL](PostgreSQL)
