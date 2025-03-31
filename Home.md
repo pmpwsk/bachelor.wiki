@@ -14,3 +14,5 @@ The guide assumes the following hostnames and IP addresses:
 
 ## Databases
 [PostgreSQL](PostgreSQL)
+
+[CockroachDB](CockroachDB)
