@@ -22,3 +22,8 @@ The guide assumes the following hostnames and IP addresses:
 [YDB (stable)](YDB%20(stable))
 
 [YDB (development)](YDB%20(development))
+
+## Database access
+For each database, you need to set up the necessary access method.
+
+[Database access](Database%20access)
