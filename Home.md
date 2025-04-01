@@ -13,6 +13,8 @@ The guide assumes the following hostnames and IP addresses:
 - bt2: 10.0.0.12
 
 ## Databases
+There are instructions for both versions of YDB, but the test guides specify the usage for YDB's development version as it has the highest chances of being compatible enough.
+
 [PostgreSQL](PostgreSQL)
 
 [CockroachDB](CockroachDB)
