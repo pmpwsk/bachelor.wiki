@@ -27,3 +27,6 @@ The guide assumes the following hostnames and IP addresses:
 For each database, you need to set up the necessary access method.
 
 [Database access](Database%20access)
+
+## Tests
+[PostgreSQL Compatibility Index](PCI)
