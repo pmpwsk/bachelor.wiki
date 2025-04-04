@@ -4,29 +4,29 @@
 - Open http://10.0.0.10:80
 
 ## PostgreSQL connection
-- Username: test
+- Username: nc
 - Password: 123
-- Database: postgres
+- Database: nc
 - Hostname: localhost:5433
 
 ## CockroachDB connection
-- Username: test
+- Username: nc
 - Password: 123
-- Database: postgres
+- Database: nc
 - Hostname: 10.0.0.10:2000
 
 See the "CockroachDB compatibility" section below!
 
 ## Citus connection
-- Username: test
+- Username: nc
 - Password: 123
-- Database: postgres
+- Database: nc
 - Hostname: localhost:5434
 
 See the "Citus compatibility" section below!
 
 ## YDB connection
-- Username: test
+- Username: root
 - Password: 123
 - Database: local
 - Hostname: localhost:5431

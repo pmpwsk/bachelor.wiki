@@ -27,6 +27,7 @@ There are instructions for both versions of YDB, but the test guides specify the
 
 ## Database access
 For each database, you need to set up the necessary access method.
+This is not necessary for YDB as it uses different settings and does not support most of the following statements.
 
 [Database access](Database%20access)
 
