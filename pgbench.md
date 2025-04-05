@@ -10,7 +10,7 @@
 
 ## Citus
 - `pgbench -i -s 100 -h localhost -p 5434 -U pgb --no-vacuum pgb`
-- Run SQL commands: `SELECT create_distributed_table('pgbench_accounts', 'aid'); SELECT create_distributed_table('pgbench_branches', 'bid'); SELECT create_distributed_table('pgbench_history', 'aid'); SELECT create_distributed_table('pgbench_tellers', 'tid');`
+- Run SQL commands on database "pgb": `SELECT create_distributed_table('pgbench_accounts', 'aid'); SELECT create_distributed_table('pgbench_branches', 'bid'); SELECT create_distributed_table('pgbench_history', 'aid'); SELECT create_distributed_table('pgbench_tellers', 'tid');`
 - `pgbench -c 10 -j 2 -t 10000 -h localhost -p 5434 -U pgb --no-vacuum pgb`
 
 ## YDB

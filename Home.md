@@ -7,7 +7,7 @@ The host system consists of an AMD Ryzen 9 7950X, 2x32GB of DDR-6000 memory and 
 Each virtual machine was allocated with 4 CPU cores (8 threads), 16GB of memory and 128GB of disk space.
 
 The machines need an internet connection for the installation procedure, the network needs to be shared between the machines so they can communicate with each other.
-The guide assumes the following hostnames and IP addresses:
+The guide assumes the username "bt" for each node as well as the following hostnames and IP addresses:
 - bt0: 10.0.0.10
 - bt1: 10.0.0.11
 - bt2: 10.0.0.12
@@ -27,11 +27,17 @@ There are instructions for both versions of YDB, but the test guides specify the
 
 ## Database access
 For each database, you need to set up the necessary access method.
+
 This is not necessary for YDB as it uses different settings and does not support most of the following statements.
+
+For Citus, execute the "CREATE DATABASE" queries on every node, not just the primary one, as it does not propagate such commands.
+After that, run the "CREATE EXTENSION" from [Citus](Citus) on every node after selecting each database, then run the "citus_set_coordinator_host" and "citus_add_node" commands on the first node for each database. 
 
 [Database access](Database%20access)
 
 ## Tests
+The tests were executed on the first node (bt0), which in Citus' case, is also the coordinator node.
+
 [PostgreSQL Compatibility Index](PCI)
 
 [Nextcloud](Nextcloud)

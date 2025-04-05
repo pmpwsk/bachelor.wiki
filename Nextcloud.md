@@ -37,46 +37,6 @@ See the "Citus compatibility" section below!
 ## Citus compatibility
 - Install Nextcloud on bare PostgreSQL
 - Connect to the database to issue commands
-- ```
-    DO
-    $$
-    DECLARE
-        r RECORD;
-    BEGIN
-        -- Remove UNIQUE, EXCLUDE, and FOREIGN KEY constraints
-        FOR r IN
-            SELECT conname, conrelid::regclass AS table_name
-            FROM pg_constraint
-            WHERE conrelid::regclass::text LIKE 'oc_%'
-        LOOP
-            EXECUTE format('ALTER TABLE %I DROP CONSTRAINT %I;', r.table_name, r.conname);
-        END LOOP;
-    END
-    $$;
-    ```
-- ```
-    DO
-    $$
-    DECLARE
-        r RECORD;
-    BEGIN
-        -- Loop through all unique indexes on tables starting with 'oc_'
-        FOR r IN
-            SELECT indexname, tablename, indexdef
-            FROM pg_indexes
-            WHERE tablename LIKE 'oc_%'
-            AND indexdef LIKE '%UNIQUE%'
-        LOOP
-            -- Drop the unique index
-            EXECUTE format('DROP INDEX IF EXISTS %I;', r.indexname);
-
-            -- Recreate the index as non-unique by removing 'UNIQUE' from the definition
-            -- The indexdef contains the index creation statement, so we replace 'UNIQUE' with ''
-            EXECUTE replace(r.indexdef, 'UNIQUE', '');
-        END LOOP;
-    END
-    $$;
-    ```
 - `\o /home/bt/table-info.txt` (adjust the path if necessary)
 - ```
     WITH primary_keys AS (
@@ -140,4 +100,62 @@ See the "Citus compatibility" section below!
     ```
 - Copy the file `/home/bt/table-info.txt` to `input.txt` in my CitusScript's folder
 - Run my CitusScript by installing .NET 9 and executing `dotnet run` in the script's folder
-- Excecute the commands that the CitusScript prints in the console
+- ```
+    DO
+    $$
+    DECLARE
+        r RECORD;
+    BEGIN
+        -- Remove UNIQUE, EXCLUDE, and FOREIGN KEY constraints
+        FOR r IN
+            SELECT conname, conrelid::regclass AS table_name
+            FROM pg_constraint
+            WHERE contype IN ('u', 'x', 'f') -- 'u' for UNIQUE, 'x' for EXCLUDE, 'f' for FOREIGN KEY
+            AND conrelid::regclass::text LIKE 'oc_%'
+        LOOP
+            EXECUTE format('ALTER TABLE %I DROP CONSTRAINT %I;', r.table_name, r.conname);
+        END LOOP;
+    END
+    $$;
+    ```
+- ```
+    DO
+    $$
+    DECLARE
+        r RECORD;
+    BEGIN
+        -- Remove UNIQUE, EXCLUDE, and FOREIGN KEY constraints
+        FOR r IN
+            SELECT conname, conrelid::regclass AS table_name
+            FROM pg_constraint
+            WHERE conrelid::regclass::text LIKE 'oc_%'
+        LOOP
+            EXECUTE format('ALTER TABLE %I DROP CONSTRAINT %I CASCADE;', r.table_name, r.conname);
+        END LOOP;
+    END
+    $$;
+    ```
+- ```
+    DO
+    $$
+    DECLARE
+        r RECORD;
+    BEGIN
+        -- Loop through all unique indexes on tables starting with 'oc_'
+        FOR r IN
+            SELECT indexname, tablename, indexdef
+            FROM pg_indexes
+            WHERE tablename LIKE 'oc_%'
+            AND indexdef LIKE '%UNIQUE%'
+        LOOP
+            -- Drop the unique index
+            EXECUTE format('DROP INDEX IF EXISTS %I;', r.indexname);
+
+            -- Recreate the index as non-unique by removing 'UNIQUE' from the definition
+            -- The indexdef contains the index creation statement, so we replace 'UNIQUE' with ''
+            EXECUTE replace(r.indexdef, 'UNIQUE', '');
+        END LOOP;
+    END
+    $$;
+    ```
+- Excecute the commands that the CitusScript printed in the console
