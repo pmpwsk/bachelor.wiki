@@ -44,4 +44,4 @@ On bt0:
 - Set a license (an "Enterprise Free License" was used)
 
 ## Connection
-- `sudo psql -h 10.0.0.10 -p 2000`
+- `sudo cockroach sql --certs-dir=/home/bt/crdb/certs --host=10.0.0.10:2000`
