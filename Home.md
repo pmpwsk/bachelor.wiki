@@ -7,7 +7,7 @@ The host system consists of an AMD Ryzen 9 7950X, 2x32GB of DDR-6000 memory and 
 Each virtual machine was allocated with 4 CPU cores (8 threads), 16GB of memory and 128GB of disk space.
 
 The machines need an internet connection for the installation procedure, the network needs to be shared between the machines so they can communicate with each other.
-The guide assumes the username "bt" for each node as well as the following hostnames and IP addresses:
+The guide assumes the username "bt" for each node as well as the following host names and IP addresses:
 - bt0: 10.0.0.10
 - bt1: 10.0.0.11
 - bt2: 10.0.0.12

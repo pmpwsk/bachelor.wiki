@@ -7,6 +7,8 @@ The last step is to be repeated with the different client configuration values i
 - 1000 and 200
 - 5000 and 1000
 
+The password is always "123".
+
 ## PostgreSQL
 - `pgbench -i -s 100 -h localhost -p 5433 -U pgb --no-vacuum pgb`
 - `pgbench -c 40 -j 8 -T 10 -h localhost -p 5433 -U pgb --no-vacuum pgb`
