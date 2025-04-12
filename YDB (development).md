@@ -1,4 +1,5 @@
 # YDB (development)
+As described in the thesis, this version does not support multi-node clusters.
 
 ## Installation
 - `sudo docker container rm -f ydb-postgres` (only if the container already exists)
